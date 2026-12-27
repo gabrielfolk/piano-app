@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sight Reading</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sight Reading</h1>
+    <div class="segmented" id="mode" role="group" aria-label="Practice">
+      <button type="button" data-value="learn">Learn</button>
+      <button type="button" data-value="notes">Notes</button>
+      <button type="button" data-value="keys">Keys</button>
+      <button type="button" data-value="melodies">Melodies</button>
+    </div>
+    <div class="controls">
+      <div class="segmented" id="clef" role="group" aria-label="Clef">
+        <button type="button" data-value="treble">Treble</button>
+        <button type="button" data-value="bass">Bass</button>
+        <button type="button" data-value="both">Both</button>
+      </div>
+      <select id="level" aria-label="Level"></select>
+      <button type="button" id="sound"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="lesson" class="card" hidden>
+      <h2 id="lesson-title" tabindex="-1"></h2>
+      <div id="lesson-text"></div>
+      <figure>
+        <div id="lesson-staff" class="staff"></div>
+        <figcaption id="lesson-caption"></figcaption>
+      </figure>
+      <div class="actions">
+        <button type="button" id="start" class="primary">Start practicing</button>
+        <button type="button" id="hear"></button>
+      </div>
+    </section>
+
+    <section id="practice" hidden>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <p id="prompt" aria-live="polite"></p>
+      <div id="staff" class="staff"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <div id="keys" role="group" aria-label="Piano keys"></div>
+      <div id="options" role="group" aria-label="Answers"></div>
+    </section>
+
+    <section id="summary" class="card" hidden>
+      <h2 id="summary-title" tabindex="-1"></h2>
+      <dl>
+        <div><dt>Right first time</dt><dd id="accuracy"></dd></div>
+        <div><dt id="speed-label"></dt><dd id="speed"></dd></div>
+      </dl>
+      <div id="score-section">
+        <button type="button" id="listen"></button>
+        <div id="score" class="staff"></div>
+      </div>
+      <p id="advice"></p>
+      <ul id="review"></ul>
+      <div class="actions">
+        <button type="button" id="again">Practice again</button>
+        <button type="button" id="next"></button>
+        <button type="button" id="reread">Read the lesson again</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="music.js"></script>
+  <script src="staff.js"></script>
+  <script src="keys.js"></script>
+  <script src="learn.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
